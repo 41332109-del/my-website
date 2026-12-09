@@ -1,524 +1,954 @@
+html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>黃晸勛的網頁｜RWD 響應式設計</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>果漾鮮果｜精品水果禮盒</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
+:root {
+    --green: #344B3F;
+    --cream: #F5F2EA;
+    --white: #FFFFFF;
+    --gold: #B49A6C;
+    --text: #333A34;
+}
 
-        body {
-            margin: 0;
-            background-color: rgb(7, 108, 148);
-            font-family: Arial, "Microsoft JhengHei", sans-serif;
-        }
+body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
 
-        /* 頁面最上方標題 */
-        .site-header {
-            margin-left: 230px;
-            padding: 18px 25px;
-            color: white;
-            background: #14d4cb;
-            text-align: center;
-            font-size: 22px;
-            font-weight: bold;
-        }
+/* 左側選單 */
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    background: var(--green);
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 35px 22px;
+    z-index: 1000;
+    transition: transform 0.35s;
+    overflow-y: auto;
+}
 
-        /* 手機版漢堡按鈕：電腦版先隱藏 */
-        .menu-btn {
-            display: none;
-            border: 0;
-            width: 100%;
-            padding: 12px 16px;
-            color: white;
-            background: #0059ff;
-            text-align: left;
-            font-size: 20px;
-            cursor: pointer;
-        }
+.sidebar.closed {
+    transform: translateX(-100%);
+}
 
-        /* 左側主選單 */
-        .menu {
-            position: fixed;
-            z-index: 1000;
-            top: 0;
-            left: 0;
-            width: 230px;
-            height: 100vh;
-            overflow-y: auto;
-            background: #111;
-            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.35);
-        }
+.logo {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-bottom: 8px;
+}
 
-        .menu h2 {
-            margin: 0;
-            padding: 25px 12px;
-            color: #ffd900;
-            text-align: center;
-            font-size: 23px;
-        }
+.logo-sub {
+    text-align: center;
+    color: #D8D0C1;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+}
 
-        .menu ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
+.sidebar a,
+.category-toggle {
+    display: block;
+    color: #F5F2EA;
+    text-decoration: none;
+    padding: 13px 12px;
+    font-size: 15px;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.25s;
+}
 
-        .menu li {
-            position: relative;
-        }
+.sidebar a:hover,
+.category-toggle:hover {
+    background: #506759;
+    padding-left: 20px;
+}
 
-        .menu a,
-        .submenu-toggle {
-            display: block;
-            width: 100%;
-            border: 0;
-            padding: 14px 15px;
-            color: white;
-            background: transparent;
-            text-decoration: none;
-            text-align: left;
-            font-family: inherit;
-            font-size: 16px;
-            cursor: pointer;
-        }
+.category-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        .menu a:hover,
-        .submenu-toggle:hover {
-            background: #ff0062;
-        }
+.submenu {
+    display: none;
+    padding-left: 17px;
+}
 
-        .menu .arrow {
-            float: right;
-            margin-left: 8px;
-        }
+.submenu.show {
+    display: block;
+}
 
-        /* 第二層與第三層選單 */
-        .menu ul ul {
-            display: none;
-            background: #222;
-        }
+.submenu a {
+    color: #D8D0C1;
+    font-size: 14px;
+}
 
-        .menu li.open > ul {
-            display: block;
-        }
+.arrow {
+    transition: transform 0.3s;
+}
 
-        .menu ul ul a,
-        .menu ul ul .submenu-toggle {
-            padding-left: 30px;
-            color: #ddd;
-            font-size: 15px;
-        }
+.arrow.rotate {
+    transform: rotate(180deg);
+}
 
-        .menu ul ul ul {
-            background: #004f58;
-        }
+.sidebar-line {
+    border: none;
+    border-top: 1px solid #718477;
+    margin: 18px 0;
+}
 
-        .menu ul ul ul a,
-        .menu ul ul ul .submenu-toggle {
-            padding-left: 45px;
-        }
+/* 選單按鈕 */
+.menu-btn {
+    position: fixed;
+    top: 20px;
+    left: 275px;
+    z-index: 1100;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 5px;
+    background: var(--green);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    transition: left 0.35s;
+}
 
-        /* 右側主要內容 */
-        .content {
-            margin-left: 230px;
-            padding: 25px;
-            min-width: 0;
-        }
+.menu-btn.moved {
+    left: 20px;
+}
 
-        .section {
-            margin-bottom: 28px;
-            padding: 25px;
-            border-radius: 15px;
-            background: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
-            overflow-wrap: anywhere;
-        }
+.mobile-menu {
+    display: none;
+}
 
-        h1 {
-            color: rgb(243, 121, 7);
-        }
+/* 主內容 */
+.main {
+    margin-left: 255px;
+    transition: margin-left 0.35s;
+}
 
-        .profile-name {
-            color: #ff0062;
-            font-size: 18px;
-        }
+.main.expanded {
+    margin-left: 0;
+}
 
-        .intro-text {
-            color: #239b32;
-            font-size: 32px;
-        }
+section {
+    padding: 85px 8%;
+    scroll-margin-top: 25px;
+}
 
-        .small-note {
-            color: #222;
-            font-size: 12px;
-        }
+.section-title {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    color: var(--green);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
 
-        /* 圖片自動縮放 */
-        img {
-            display: block;
-            width: auto;
-            max-width: 100%;
-            height: auto;
-            margin-top: 10px;
-            border-radius: 15px;
-        }
+.section-subtitle {
+    text-align: center;
+    color: #8A8A7D;
+    font-size: 14px;
+    margin-bottom: 45px;
+    letter-spacing: 2px;
+}
 
-        /* 影片自適應 16:9 比例 */
-        .video-frame {
-            position: relative;
-            width: 100%;
-            max-width: 560px;
-            aspect-ratio: 16 / 9;
-            margin-top: 12px;
-        }
+/* 首頁 */
+.hero {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background:
+      linear-gradient(rgba(26,43,32,0.38), rgba(26,43,32,0.48)),
+      url("./images/07c13eca-c2f4-4bbf-9a2a-6ed1e0d56d169.png");
+    background-size: cover;
+    background-position: center;
+    padding: 80px 20px;
+}
 
-        .video-frame iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-            border-radius: 15px;
-        }
+.hero-content {
+    max-width: 700px;
+}
 
-        .menu-title {
-            color: #ff0062;
-            font-size: 32px;
-            font-weight: bold;
-        }
+.hero-small {
+    letter-spacing: 6px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
 
-        .food {
-            margin: 10px 0;
-            padding: 12px;
-            border-radius: 10px;
-            background: #fff3f7;
-            font-size: 20px;
-        }
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 68px);
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
 
-        .food strong {
-            color: #d60050;
-        }
+.hero p {
+    font-size: 16px;
+    letter-spacing: 3px;
+    line-height: 2;
+}
 
-        .rainbow span {
-            font-size: 35px;
-            font-weight: bold;
-        }
+.hero-btn {
+    display: inline-block;
+    margin-top: 35px;
+    background: var(--cream);
+    color: var(--green);
+    text-decoration: none;
+    padding: 15px 38px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
 
-        /* 桌面版：滑鼠移過去展開子選單 */
-        @media (min-width: 769px) {
-            .menu li.has-submenu:hover > ul {
-                display: block;
-            }
+.hero-btn:hover {
+    background: var(--gold);
+    color: white;
+}
 
-            .menu ul ul {
-                position: absolute;
-                top: 0;
-                left: 100%;
-                width: 200px;
-                box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.25);
-            }
+/* 品牌特色 */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
 
-            .menu > ul > li > ul {
-                top: 0;
-            }
-        }
+.feature {
+    padding: 30px 15px;
+}
 
-        /* 平板與手機 */
-        @media (max-width: 768px) {
-            .site-header {
-                margin-left: 0;
-                padding: 15px 10px;
-                font-size: 20px;
-            }
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
 
-            .menu-btn {
-                display: block;
-            }
+.feature h3 {
+    color: var(--green);
+    margin-bottom: 12px;
+}
 
-            .menu {
-                display: none;
-                position: relative;
-                width: 100%;
-                height: auto;
-                max-height: 70vh;
-                overflow-y: auto;
-                box-shadow: none;
-            }
+.feature p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.9;
+}
 
-            .menu.active {
-                display: block;
-            }
+/* 活動區 */
+.activity {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
 
-            .menu h2 {
-                padding: 15px 10px;
-            }
+.activity h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
 
-            .menu ul ul {
-                position: static;
-                width: 100%;
-                box-shadow: none;
-                background: #242424;
-            }
+.activity p {
+    color: #E4DFD3;
+    line-height: 2;
+}
 
-            .menu ul ul ul {
-                background: #004f58;
-            }
+/* 商品 */
+.product-group {
+    margin-bottom: 65px;
+}
 
-            .menu ul ul a,
-            .menu ul ul .submenu-toggle {
-                padding-left: 32px;
-            }
+.product-heading {
+    color: var(--green);
+    font-size: 23px;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--gold);
+    padding-left: 15px;
+}
 
-            .menu ul ul ul a,
-            .menu ul ul ul .submenu-toggle {
-                padding-left: 48px;
-            }
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
 
-            /* 手機版由點擊控制，不使用 hover */
-            .menu li.has-submenu:hover > ul {
-                display: none;
-            }
+.product-card {
+    background: white;
+    border-radius: 5px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
 
-            .menu li.has-submenu.open > ul {
-                display: block;
-            }
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
 
-            .content {
-                margin-left: 0;
-                padding: 14px;
-            }
+.product-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
 
-            .section {
-                padding: 17px;
-                margin-bottom: 18px;
-            }
+.product-info {
+    padding: 22px;
+}
 
-            .intro-text {
-                font-size: 24px;
-            }
+.product-info h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+    font-size: 18px;
+}
 
-            .menu-title {
-                font-size: 26px;
-            }
+.product-info p {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.8;
+    min-height: 48px;
+}
 
-            .food {
-                font-size: 17px;
-                line-height: 1.6;
-            }
+.price {
+    color: #A66F45;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 16px 0;
+}
 
-            .rainbow span {
-                font-size: clamp(19px, 5vw, 30px);
-            }
-        }
-    </style>
+.buy-btn {
+    width: 100%;
+    border: none;
+    background: var(--green);
+    color: white;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.buy-btn:hover {
+    background: var(--gold);
+}
+
+/* 介紹內容 */
+.story {
+    background: #EAE6DC;
+    text-align: center;
+    line-height: 2.2;
+}
+
+.story-content {
+    max-width: 750px;
+    margin: auto;
+    color: #666;
+    font-size: 15px;
+}
+
+.story-content h3 {
+    color: var(--green);
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+/* 聯絡 */
+.contact-box {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+    line-height: 2.5;
+    color: #666;
+}
+
+/* 購物車 */
+.cart-info {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    z-index: 1200;
+    background: var(--green);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+}
+
+.cart-panel {
+    position: fixed;
+    right: -360px;
+    top: 0;
+    width: 330px;
+    max-width: 90vw;
+    height: 100vh;
+    background: white;
+    z-index: 1500;
+    padding: 30px 22px;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.12);
+    transition: right 0.3s;
+    overflow-y: auto;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-panel h2 {
+    color: var(--green);
+    margin-bottom: 25px;
+}
+
+.cart-item {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    font-size: 14px;
+}
+
+.cart-item button {
+    margin-left: 10px;
+    color: #A66F45;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.cart-close {
+    float: right;
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.cart-total {
+    margin-top: 25px;
+    font-weight: bold;
+    color: var(--green);
+    font-size: 20px;
+}
+
+/* 頁尾 */
+footer {
+    background: var(--green);
+    color: #E7E3D9;
+    text-align: center;
+    padding: 35px 15px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* 手機版 */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 255px;
+        transform: translateX(-100%);
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    .main,
+    .main.expanded {
+        margin-left: 0;
+    }
+
+    .menu-btn,
+    .menu-btn.moved {
+        left: 15px;
+        top: 15px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .product-card img {
+        height: 160px;
+    }
+
+    .product-info {
+        padding: 14px;
+    }
+
+    .product-info h3 {
+        font-size: 15px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .cart-info {
+        top: 15px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card img {
+        height: 220px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header class="site-header">黃晸勛的個人網頁</header>
+<!-- 左側選單 -->
+<aside class="sidebar" id="sidebar">
 
-    <!-- 手機版漢堡按鈕 -->
-    <button class="menu-btn" id="menuButton" type="button"
-            aria-expanded="false" aria-controls="sideMenu">
-        ☰ 選單
+    <div class="logo">FRUIT GIFT</div>
+    <div class="logo-sub">FRESH & NATURAL</div>
+
+    <a href="#home">首頁</a>
+    <a href="#planning">網站規劃</a>
+    <a href="#activity">活動資訊</a>
+
+    <a href="#products">商品展示</a>
+
+    <button class="category-toggle" id="categoryToggle">
+        商品分類
+        <span class="arrow" id="arrow">⌄</span>
     </button>
 
-    <!-- 左側多層選單 -->
-    <nav class="menu" id="sideMenu" aria-label="主要選單">
-        <h2>📌 網頁選單</h2>
-        <ul>
-            <li>
-                <a href="#home">🏠 首頁</a>
-            </li>
+    <div class="submenu" id="submenu">
+        <a href="#new">一 新品</a>
+        <a href="#gift">水果禮盒</a>
+        <a href="#popular">人氣商品</a>
+    </div>
 
-            <li class="has-submenu">
-                <button class="submenu-toggle" type="button" aria-expanded="false">
-                    🎓 正修 Logo <span class="arrow">▸</span>
-                </button>
-                <ul>
-                    <li><a href="#school">正修 Logo_1</a></li>
-                    <li><a href="#school">正修 Logo_2</a></li>
-                    <li><a href="#school">正修 Logo_3</a></li>
-                    <li><a href="#school">正修 Logo_4</a></li>
-                </ul>
-            </li>
+    <hr class="sidebar-line">
 
-            <li class="has-submenu">
-                <button class="submenu-toggle" type="button" aria-expanded="false">
-                    🎬 寶寶鯊魚 <span class="arrow">▸</span>
-                </button>
-                <ul>
-                    <li><a href="#video">寶寶鯊魚_1</a></li>
-                    <li><a href="#video">寶寶鯊魚_2</a></li>
-                    <li><a href="#video">寶寶鯊魚_3</a></li>
-                    <li><a href="#video">寶寶鯊魚_4</a></li>
-                </ul>
-            </li>
+    <a href="#story">品牌故事</a>
+    <a href="#contact">聯絡我們</a>
+    <a href="#guide">水果保鮮指南</a>
 
-            <li class="has-submenu">
-                <button class="submenu-toggle" type="button" aria-expanded="false">
-                    🥟 燒賣菜單 <span class="arrow">▸</span>
-                </button>
-                <ul>
-                    <li><a href="#shrimp">🦐 鮮蝦燒賣</a></li>
-                    <li><a href="#pork">🐷 原味鮮肉</a></li>
-                    <li><a href="#mushroom">🍄 香菇燒賣</a></li>
-                    <li><a href="#crab">🥚 蟹黃燒賣</a></li>
-                </ul>
-            </li>
+</aside>
 
-            <!-- 示範第三層選單 -->
-            <li class="has-submenu">
-                <button class="submenu-toggle" type="button" aria-expanded="false">
-                    🌐 網站連結 <span class="arrow">▸</span>
-                </button>
-                <ul>
-                    <li><a href="https://www.csu.edu.tw/" target="_blank" rel="noopener noreferrer">正修科技大學</a></li>
-                    <li class="has-submenu">
-                        <button class="submenu-toggle" type="button" aria-expanded="false">
-                            其他網站 <span class="arrow">▸</span>
-                        </button>
-                        <ul>
-                            <li><a href="https://www.pchome.com.tw/" target="_blank" rel="noopener noreferrer">PChome</a></li>
-                            <li><a href="https://www.colorez.com/" target="_blank" rel="noopener noreferrer">Colorez</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </li>
-        </ul>
-    </nav>
+<!-- 選單開關 -->
+<button class="menu-btn" id="menuBtn" aria-label="開啟選單">☰</button>
 
-    <!-- 右側主要內容 -->
-    <main class="content">
+<!-- 購物車 -->
+<button class="cart-info" id="cartBtn">
+    ♡ 購物車 <span id="cartCount">0</span>
+</button>
 
-        <!-- 個人資料與首頁 -->
-        <section class="section" id="home">
-            <p class="profile-name">數位三甲 黃晸勛 41332109</p>
-            <h1>歡迎來到黃晸勛的網頁</h1>
-            <p class="intro-text">這是一個正修科技大學網站</p>
-            <p class="small-note">（這裡是網頁第一個區塊的內容）</p>
+<!-- 購物車內容 -->
+<div class="cart-panel" id="cartPanel">
+    <button class="cart-close" id="cartClose">×</button>
+    <h2>我的購物車</h2>
+    <div id="cartItems">目前購物車是空的。</div>
+    <div class="cart-total" id="cartTotal">總金額：$0</div>
+</div>
 
-            <img src="https://i.cheers.com.tw/article/201902/article-5c63df18c7b14.jpg"
-                 alt="首頁介紹圖片" loading="lazy">
+<!-- 主內容 -->
+<main class="main" id="main">
 
+    <!-- 首頁 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-small">FRESH FRUIT · PREMIUM GIFT</div>
+            <h1>把新鮮，化作一份心意</h1>
+            <p>嚴選當季鮮果，讓每一份禮物都充滿溫度。</p>
+            <a href="#products" class="hero-btn">探索精選禮盒</a>
+        </div>
+    </section>
+
+    <!-- 品牌特色 -->
+    <section id="planning">
+        <h2 class="section-title">OUR PHILOSOPHY</h2>
+        <p class="section-subtitle">品牌理念・網站規劃</p>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">✿</div>
+                <h3>新鮮嚴選</h3>
+                <p>精心挑選優質水果，<br>呈現自然鮮甜的美好滋味。</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">◇</div>
+                <h3>精緻送禮</h3>
+                <p>用細緻的禮盒設計，<br>傳遞每一份珍貴心意。</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">♡</div>
+                <h3>便利選購</h3>
+                <p>輕鬆瀏覽商品資訊，<br>快速找到適合的水果禮盒。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 活動資訊 -->
+    <section class="activity" id="activity">
+        <h2>SEASONAL COLLECTION</h2>
+        <p>當季鮮果，限時精選</p>
+        <p>用一份精緻水果禮盒，分享美好的季節滋味。</p>
+    </section>
+
+    <!-- 商品展示 -->
+    <section id="products">
+        <h2 class="section-title">OUR COLLECTION</h2>
+        <p class="section-subtitle">精選水果・傳遞心意</p>
+
+        <!-- 新品 -->
+        <div class="product-group" id="new">
+            <h3 class="product-heading">NEW ARRIVALS｜新品</h3>
+
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=700" alt="新鮮草莓">
+                    <div class="product-info">
+                        <h3>香甜草莓禮盒</h3>
+                        <p>精選飽滿草莓，酸甜可口，送禮自用皆適合。</p>
+                        <div class="price">$680</div>
+                        <button class="buy-btn" data-name="香甜草莓禮盒" data-price="680">加入購物車</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1519996529931-28324d2a630e?w=700" alt="新鮮蘋果">
+                    <div class="product-info">
+                        <h3>精選蘋果禮盒</h3>
+                        <p>清甜爽脆的蘋果，帶來自然清新的果香。</p>
+                        <div class="price">$580</div>
+                        <button class="buy-btn" data-name="精選蘋果禮盒" data-price="580">加入購物車</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1547514701-42782101795e?w=700" alt="綜合水果">
+                    <div class="product-info">
+                        <h3>當季綜合水果盒</h3>
+                        <p>多種當季水果搭配，一次享受豐富風味。</p>
+                        <div class="price">$880</div>
+                        <button class="buy-btn" data-name="當季綜合水果盒" data-price="880">加入購物車</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 水果禮盒 -->
+        <div class="product-group" id="gift">
+            <h3 class="product-heading">FRUIT GIFT BOX｜水果禮盒</h3>
+
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?w=700" alt="葡萄">
+                    <div class="product-info">
+                        <h3>頂級葡萄禮盒</h3>
+                        <p>果粒飽滿，口感細緻，適合節慶贈禮。</p>
+                        <div class="price">$980</div>
+                        <button class="buy-btn" data-name="頂級葡萄禮盒" data-price="980">加入購物車</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?w=700" alt="橘子">
+                    <div class="product-info">
+                        <h3>香甜柑橘禮盒</h3>
+                        <p>清新果香與自然甜味，分享溫暖好滋味。</p>
+                        <div class="price">$750</div>
+                        <button class="buy-btn" data-name="香甜柑橘禮盒" data-price="750">加入購物車</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1543168256-418811576931?w=700" alt="水果禮盒">
+                    <div class="product-info">
+                        <h3>豪華綜合禮盒</h3>
+                        <p>多樣鮮果精緻搭配，讓送禮更有心意。</p>
+                        <div class="price">$1280</div>
+                        <button class="buy-btn" data-name="豪華綜合禮盒" data-price="1280">加入購物車</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 人氣商品 -->
+        <div class="product-group" id="popular">
+            <h3 class="product-heading">BEST SELLERS｜人氣商品</h3>
+
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=700" alt="新鮮水果">
+                    <div class="product-info">
+                        <h3>人氣鮮果組合</h3>
+                        <p>嚴選多款人氣水果，滿足不同送禮需求。</p>
+                        <div class="price">$1080</div>
+                        <button class="buy-btn" data-name="人氣鮮果組合" data-price="1080">加入購物車</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?w=700" alt="紅色水果">
+                    <div class="product-info">
+                        <h3>精緻鮮果禮盒</h3>
+                        <p>以精美包裝呈現水果的自然色彩。</p>
+                        <div class="price">$920</div>
+                        <button class="buy-btn" data-name="精緻鮮果禮盒" data-price="920">加入購物車</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=700" alt="水果組合">
+                    <div class="product-info">
+                        <h3>精選季節禮盒</h3>
+                        <p>依季節搭配水果，帶來不同的驚喜。</p>
+                        <div class="price">$1180</div>
+                        <button class="buy-btn" data-name="精選季節禮盒" data-price="1180">加入購物車</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌故事 -->
+    <section class="story" id="story">
+        <h2 class="section-title">OUR STORY</h2>
+        <p class="section-subtitle">品牌故事</p>
+
+        <div class="story-content">
+            <h3>讓每一份心意，都有新鮮的溫度。</h3>
             <p>
-                <a href="https://www.csu.edu.tw/" target="_blank" rel="noopener noreferrer">
-                    前往正修科技大學網站
-                </a>
+                我們相信，一份好的水果禮盒，不只是水果的組合，
+                更是一份傳遞心意的禮物。
+                <br>
+                從水果挑選到禮盒搭配，
+                我們重視每一個細節，
+                希望讓每位消費者都能輕鬆挑選，
+                將新鮮與美好分享給重要的人。
             </p>
-        </section>
+        </div>
+    </section>
 
-        <!-- 正修科技大學 -->
-        <section class="section" id="school">
-            <p class="intro-text">這是一個正修科技大學 Logo 圖片</p>
-            <p class="small-note">（這裡是網頁第二個區塊的內容）</p>
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhvsPxYPMVAXm_ucC_2_R975H9xYHejc8zpWdpnDN6Eg&s=10"
-                 alt="正修科技大學圖片" loading="lazy">
-        </section>
+    <!-- 水果保鮮指南 -->
+    <section id="guide">
+        <h2 class="section-title">FRUIT CARE</h2>
+        <p class="section-subtitle">水果保鮮指南</p>
 
-        <!-- 寶寶鯊魚影片 -->
-        <section class="section" id="video">
-            <p class="intro-text">🎵 這是一個寶寶鯊魚的影片</p>
-            <div class="video-frame">
-                <iframe
-                    src="https://www.youtube.com/embed/HTfg4-mKEi8"
-                    title="寶寶鯊魚影片"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                </iframe>
-            </div>
-        </section>
-
-        <!-- 彩虹文字 -->
-        <section class="section">
-            <h1 class="rainbow">
-                <span style="color:red;">老</span>
-                <span style="color:orange;">飛</span>
-                <span style="color:gold;">宇</span>
-                <span style="color:green;">宙</span>
-                <span style="color:blue;">大</span>
-                <span style="color:indigo;">燒</span>
-                <span style="color:violet;">賣</span>
-            </h1>
-        </section>
-
-        <!-- 燒賣菜單 -->
-        <section class="section" id="food">
-            <p class="menu-title">🥟 口味　價格</p>
-
-            <div class="food" id="shrimp">
-                🦐 〚鮮〛〚蝦〛〚燒〛〚賣〛
-                <strong>$45</strong>
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">❄</div>
+                <h3>適當冷藏</h3>
+                <p>依不同水果的保存特性，<br>選擇適合的保存方式。</p>
             </div>
 
-            <div class="food" id="pork">
-                🐷 〚原〛〚味〛〚鮮〛〚肉〛〚燒〛〚賣〛
-                <strong>$40</strong>
+            <div class="feature">
+                <div class="feature-icon">✿</div>
+                <h3>保持乾燥</h3>
+                <p>水果清洗後應擦乾，<br>避免水分影響保存品質。</p>
             </div>
 
-            <div class="food" id="mushroom">
-                🍄 〚香〛〚菇〛〚燒〛〚賣〛
-                <strong>$40</strong>
+            <div class="feature">
+                <div class="feature-icon">◷</div>
+                <h3>新鮮食用</h3>
+                <p>建議盡早食用，<br>享受水果最佳風味。</p>
             </div>
+        </div>
+    </section>
 
-            <div class="food" id="crab">
-                🥚 〚蟹〛〚黃〛〚燒〛〚賣〛
-                <strong>$45</strong>
-            </div>
+    <!-- 聯絡我們 -->
+    <section id="contact">
+        <h2 class="section-title">CONTACT US</h2>
+        <p class="section-subtitle">聯絡我們</p>
 
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi_uNJdSfW0hVVDettoDJqyMj_SqhIrbxpnW2kDU6Pw86pzuqjZnutNiKi&s=10"
-                 alt="燒賣圖片" loading="lazy">
-        </section>
+        <div class="contact-box">
+            <p>感謝你來到我們的水果禮盒網站。</p>
+            <p>如有商品或訂購相關問題，歡迎與我們聯繫。</p>
+            <p>Email：fruitgift@example.com</p>
+            <p>服務時間：週一至週五 09:00－18:00</p>
+        </div>
+    </section>
 
-    </main>
+    <footer>
+        <p>FRUIT GIFT｜果漾鮮果</p>
+        <p>Freshness in Every Gift</p>
+        <p>© 2026 Fruit Gift. All Rights Reserved.</p>
+    </footer>
 
-    <script>
-        // 手機版：展開或收合整個左側選單
-        const menuButton = document.getElementById("menuButton");
-        const sideMenu = document.getElementById("sideMenu");
+</main>
 
-        menuButton.addEventListener("click", function () {
-            const isOpen = sideMenu.classList.toggle("active");
-            menuButton.setAttribute("aria-expanded", String(isOpen));
-        });
+<script>
+// 左側選單開關
+const sidebar = document.getElementById("sidebar");
+const main = document.getElementById("main");
+const menuBtn = document.getElementById("menuBtn");
 
-        // 第二層、第三層選單：手機點擊展開；桌面版可點擊操作
-        document.querySelectorAll("#sideMenu .submenu-toggle").forEach(function (button) {
-            button.addEventListener("click", function (event) {
-                event.preventDefault();
+function isMobile() {
+    return window.innerWidth <= 768;
+}
 
-                const parent = this.parentElement;
-                const isOpen = parent.classList.toggle("open");
+menuBtn.addEventListener("click", function() {
+    if (isMobile()) {
+        sidebar.classList.toggle("mobile-open");
+    } else {
+        sidebar.classList.toggle("closed");
+        main.classList.toggle("expanded");
+        menuBtn.classList.toggle("moved");
+    }
+});
 
-                this.setAttribute("aria-expanded", String(isOpen));
+// 手機版點擊選單連結後自動收起
+document.querySelectorAll(".sidebar a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        if (isMobile()) {
+            sidebar.classList.remove("mobile-open");
+        }
+    });
+});
 
-                const arrow = this.querySelector(".arrow");
-                if (arrow) {
-                    arrow.textContent = isOpen ? "▾" : "▸";
-                }
+// 商品分類展開與收合
+const categoryToggle = document.getElementById("categoryToggle");
+const submenu = document.getElementById("submenu");
+const arrow = document.getElementById("arrow");
+
+categoryToggle.addEventListener("click", function() {
+    submenu.classList.toggle("show");
+    arrow.classList.toggle("rotate");
+});
+
+// 購物車
+let cart = [];
+
+const cartBtn = document.getElementById("cartBtn");
+const cartPanel = document.getElementById("cartPanel");
+const cartClose = document.getElementById("cartClose");
+const cartItems = document.getElementById("cartItems");
+const cartCount = document.getElementById("cartCount");
+const cartTotal = document.getElementById("cartTotal");
+
+cartBtn.addEventListener("click", function() {
+    cartPanel.classList.add("open");
+});
+
+cartClose.addEventListener("click", function() {
+    cartPanel.classList.remove("open");
+});
+
+// 加入商品
+document.querySelectorAll(".buy-btn").forEach(function(button) {
+    button.addEventListener("click", function() {
+        const name = button.dataset.name;
+        const price = Number(button.dataset.price);
+
+        const existing = cart.find(item => item.name === name);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
             });
+        }
+
+        updateCart();
+        cartPanel.classList.add("open");
+    });
+});
+
+// 更新購物車畫面
+function updateCart() {
+    let count = 0;
+    let total = 0;
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.textContent = "目前購物車是空的。";
+    }
+
+    cart.forEach(function(item, index) {
+        count += item.quantity;
+        total += item.price * item.quantity;
+
+        const div = document.createElement("div");
+        div.className = "cart-item";
+
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+
+        const detail = document.createElement("p");
+        detail.textContent = "$" + item.price + " × " + item.quantity;
+
+        const remove = document.createElement("button");
+        remove.textContent = "移除";
+        remove.addEventListener("click", function() {
+            cart.splice(index, 1);
+            updateCart();
         });
 
-        // 手機點選內容連結後，自動收起整個選單
-        document.querySelectorAll("#sideMenu a[href^='#']").forEach(function (link) {
-            link.addEventListener("click", function () {
-                if (window.innerWidth <= 768) {
-                    sideMenu.classList.remove("active");
-                    menuButton.setAttribute("aria-expanded", "false");
-                }
-            });
-        });
-    </script>
+        div.appendChild(name);
+        div.appendChild(detail);
+        div.appendChild(remove);
+        cartItems.appendChild(div);
+    });
+
+    cartCount.textContent = count;
+    cartTotal.textContent = "總金額：$" + total.toLocaleString("en-US");
+}
+
+// 螢幕大小改變時，重設選單狀態
+window.addEventListener("resize", function() {
+    if (!isMobile()) {
+        sidebar.classList.remove("mobile-open");
+    }
+});
+</script>
 
 </body>
 </html>
+```
