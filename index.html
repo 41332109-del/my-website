@@ -1,10 +1,10 @@
-html
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>果漾鮮果｜精品水果禮盒</title>
+<title>果漾鮮果｜水果禮盒</title>
 
 <style>
 * {
@@ -140,10 +140,6 @@ body {
     left: 20px;
 }
 
-.mobile-menu {
-    display: none;
-}
-
 /* 主內容 */
 .main {
     margin-left: 255px;
@@ -176,7 +172,7 @@ section {
     letter-spacing: 2px;
 }
 
-/* 首頁 */
+/* 首頁背景 */
 .hero {
     min-height: 680px;
     display: flex;
@@ -184,37 +180,73 @@ section {
     justify-content: center;
     text-align: center;
     color: white;
+
     background:
-      linear-gradient(rgba(26,43,32,0.38), rgba(26,43,32,0.48)),
-      url("./images/07c13eca-c2f4-4bbf-9a2a-6ed1e0d56d169.png");
+        linear-gradient(
+            rgba(15, 30, 20, 0.55),
+            rgba(15, 30, 20, 0.65)
+        ),
+        url("./images/07c13eca-c2f4-4bbf-9a2a-6ed1e0d56d169.png");
+
     background-size: cover;
     background-position: center;
     padding: 80px 20px;
 }
 
-.hero-content {
-    max-width: 700px;
+/* 首頁背景 */
+.hero {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+
+    background:
+    linear-gradient(
+        rgba(26, 43, 32, 0.35),
+        rgba(26, 43, 32, 0.35)
+    ),
+    url("./images/07c13eca-c2f4-4bbf-9a2a-6ed1e0d56d169.png");
+
+    background-size: cover;
+    background-position: center;
+    padding: 80px 20px;
 }
 
+/* 首頁文字區 */
+.hero-content {
+    max-width: 750px;
+    padding: 35px 25px;
+}
+
+/* 英文小標題 */
 .hero-small {
-    letter-spacing: 6px;
+    color: #E8D9B8;
+    letter-spacing: 4px;
     font-size: 13px;
     margin-bottom: 25px;
 }
 
+/* 中文大標題 */
 .hero h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(38px, 6vw, 68px);
-    letter-spacing: 5px;
+    font-family: "Microsoft JhengHei", sans-serif;
+    font-size: clamp(36px, 6vw, 62px);
+    letter-spacing: 3px;
     margin-bottom: 25px;
+    color: #FFFDF4;
+    font-weight: 700;
 }
 
+/* 介紹文字 */
 .hero p {
     font-size: 16px;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     line-height: 2;
+    color: #FFFFFF;
 }
 
+/* 首頁按鈕 */
 .hero-btn {
     display: inline-block;
     margin-top: 35px;
@@ -356,26 +388,6 @@ section {
     background: var(--gold);
 }
 
-/* 介紹內容 */
-.story {
-    background: #EAE6DC;
-    text-align: center;
-    line-height: 2.2;
-}
-
-.story-content {
-    max-width: 750px;
-    margin: auto;
-    color: #666;
-    font-size: 15px;
-}
-
-.story-content h3 {
-    color: var(--green);
-    margin-bottom: 20px;
-    font-size: 23px;
-}
-
 /* 聯絡 */
 .contact-box {
     max-width: 600px;
@@ -385,7 +397,7 @@ section {
     color: #666;
 }
 
-/* 購物車 */
+/* 購物車裝飾按鈕 */
 .cart-info {
     position: fixed;
     top: 20px;
@@ -398,59 +410,11 @@ section {
     font-size: 14px;
     cursor: pointer;
     border: none;
+    transition: 0.3s;
 }
 
-.cart-panel {
-    position: fixed;
-    right: -360px;
-    top: 0;
-    width: 330px;
-    max-width: 90vw;
-    height: 100vh;
-    background: white;
-    z-index: 1500;
-    padding: 30px 22px;
-    box-shadow: -5px 0 20px rgba(0,0,0,0.12);
-    transition: right 0.3s;
-    overflow-y: auto;
-}
-
-.cart-panel.open {
-    right: 0;
-}
-
-.cart-panel h2 {
-    color: var(--green);
-    margin-bottom: 25px;
-}
-
-.cart-item {
-    border-bottom: 1px solid #eee;
-    padding: 15px 0;
-    font-size: 14px;
-}
-
-.cart-item button {
-    margin-left: 10px;
-    color: #A66F45;
-    border: none;
-    background: none;
-    cursor: pointer;
-}
-
-.cart-close {
-    float: right;
-    border: none;
-    background: none;
-    font-size: 24px;
-    cursor: pointer;
-}
-
-.cart-total {
-    margin-top: 25px;
-    font-weight: bold;
-    color: var(--green);
-    font-size: 20px;
+.cart-info:hover {
+    background: #506759;
 }
 
 /* 頁尾 */
@@ -514,8 +478,16 @@ footer {
         min-height: 570px;
     }
 
+    .hero-content {
+        padding: 35px 20px;
+    }
+
     .hero p {
         font-size: 14px;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
     }
 
     .cart-info {
@@ -541,13 +513,12 @@ footer {
 <!-- 左側選單 -->
 <aside class="sidebar" id="sidebar">
 
-    <div class="logo">FRUIT GIFT</div>
+    <div class="logo">果豐水果</div>
     <div class="logo-sub">FRESH & NATURAL</div>
 
     <a href="#home">首頁</a>
     <a href="#planning">網站規劃</a>
     <a href="#activity">活動資訊</a>
-
     <a href="#products">商品展示</a>
 
     <button class="category-toggle" id="categoryToggle">
@@ -556,14 +527,13 @@ footer {
     </button>
 
     <div class="submenu" id="submenu">
-        <a href="#new">一 新品</a>
+        <a href="#new">新品</a>
         <a href="#gift">水果禮盒</a>
         <a href="#popular">人氣商品</a>
     </div>
 
     <hr class="sidebar-line">
 
-    <a href="#story">品牌故事</a>
     <a href="#contact">聯絡我們</a>
     <a href="#guide">水果保鮮指南</a>
 
@@ -572,18 +542,10 @@ footer {
 <!-- 選單開關 -->
 <button class="menu-btn" id="menuBtn" aria-label="開啟選單">☰</button>
 
-<!-- 購物車 -->
-<button class="cart-info" id="cartBtn">
-    ♡ 購物車 <span id="cartCount">0</span>
+<!-- 購物車裝飾：可以按，但不會開啟任何內容 -->
+<button class="cart-info" id="cartBtn" type="button">
+    ♡ 購物車
 </button>
-
-<!-- 購物車內容 -->
-<div class="cart-panel" id="cartPanel">
-    <button class="cart-close" id="cartClose">×</button>
-    <h2>我的購物車</h2>
-    <div id="cartItems">目前購物車是空的。</div>
-    <div class="cart-total" id="cartTotal">總金額：$0</div>
-</div>
 
 <!-- 主內容 -->
 <main class="main" id="main">
@@ -607,19 +569,19 @@ footer {
             <div class="feature">
                 <div class="feature-icon">✿</div>
                 <h3>新鮮嚴選</h3>
-                <p>精心挑選優質水果，<br>呈現自然鮮甜的美好滋味。</p>
+                <p>精心挑選優質水果<br>呈現自然鮮甜的美好滋味</p>
             </div>
 
             <div class="feature">
-                <div class="feature-icon">◇</div>
+                <div class="feature-icon">◆</div>
                 <h3>精緻送禮</h3>
-                <p>用細緻的禮盒設計，<br>傳遞每一份珍貴心意。</p>
+                <p>用細緻的禮盒設計<br>傳遞每一份珍貴心意</p>
             </div>
 
             <div class="feature">
-                <div class="feature-icon">♡</div>
+                <div class="feature-icon">♥</div>
                 <h3>便利選購</h3>
-                <p>輕鬆瀏覽商品資訊，<br>快速找到適合的水果禮盒。</p>
+                <p>輕鬆瀏覽商品資訊<br>快速找到適合的水果禮盒</p>
             </div>
         </div>
     </section>
@@ -648,7 +610,7 @@ footer {
                         <h3>香甜草莓禮盒</h3>
                         <p>精選飽滿草莓，酸甜可口，送禮自用皆適合。</p>
                         <div class="price">$680</div>
-                        <button class="buy-btn" data-name="香甜草莓禮盒" data-price="680">加入購物車</button>
+                        <button class="buy-btn" type="button">加入購物車</button>
                     </div>
                 </div>
 
@@ -658,7 +620,7 @@ footer {
                         <h3>精選蘋果禮盒</h3>
                         <p>清甜爽脆的蘋果，帶來自然清新的果香。</p>
                         <div class="price">$580</div>
-                        <button class="buy-btn" data-name="精選蘋果禮盒" data-price="580">加入購物車</button>
+                        <button class="buy-btn" type="button">加入購物車</button>
                     </div>
                 </div>
 
@@ -668,7 +630,7 @@ footer {
                         <h3>當季綜合水果盒</h3>
                         <p>多種當季水果搭配，一次享受豐富風味。</p>
                         <div class="price">$880</div>
-                        <button class="buy-btn" data-name="當季綜合水果盒" data-price="880">加入購物車</button>
+                        <button class="buy-btn" type="button">加入購物車</button>
                     </div>
                 </div>
 
@@ -682,12 +644,12 @@ footer {
             <div class="product-grid">
 
                 <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?w=700" alt="葡萄">
+                    <img src="6bf16cfd-e2bc-4e33-a5be-6e4789eea993.png"="葡萄">
                     <div class="product-info">
                         <h3>頂級葡萄禮盒</h3>
                         <p>果粒飽滿，口感細緻，適合節慶贈禮。</p>
                         <div class="price">$980</div>
-                        <button class="buy-btn" data-name="頂級葡萄禮盒" data-price="980">加入購物車</button>
+                        <button class="buy-btn" type="button">加入購物車</button>
                     </div>
                 </div>
 
@@ -697,7 +659,7 @@ footer {
                         <h3>香甜柑橘禮盒</h3>
                         <p>清新果香與自然甜味，分享溫暖好滋味。</p>
                         <div class="price">$750</div>
-                        <button class="buy-btn" data-name="香甜柑橘禮盒" data-price="750">加入購物車</button>
+                        <button class="buy-btn" type="button">加入購物車</button>
                     </div>
                 </div>
 
@@ -707,7 +669,7 @@ footer {
                         <h3>豪華綜合禮盒</h3>
                         <p>多樣鮮果精緻搭配，讓送禮更有心意。</p>
                         <div class="price">$1280</div>
-                        <button class="buy-btn" data-name="豪華綜合禮盒" data-price="1280">加入購物車</button>
+                        <button class="buy-btn" type="button">加入購物車</button>
                     </div>
                 </div>
 
@@ -726,7 +688,7 @@ footer {
                         <h3>人氣鮮果組合</h3>
                         <p>嚴選多款人氣水果，滿足不同送禮需求。</p>
                         <div class="price">$1080</div>
-                        <button class="buy-btn" data-name="人氣鮮果組合" data-price="1080">加入購物車</button>
+                        <button class="buy-btn" type="button">加入購物車</button>
                     </div>
                 </div>
 
@@ -736,7 +698,7 @@ footer {
                         <h3>精緻鮮果禮盒</h3>
                         <p>以精美包裝呈現水果的自然色彩。</p>
                         <div class="price">$920</div>
-                        <button class="buy-btn" data-name="精緻鮮果禮盒" data-price="920">加入購物車</button>
+                        <button class="buy-btn" type="button">加入購物車</button>
                     </div>
                 </div>
 
@@ -746,30 +708,11 @@ footer {
                         <h3>精選季節禮盒</h3>
                         <p>依季節搭配水果，帶來不同的驚喜。</p>
                         <div class="price">$1180</div>
-                        <button class="buy-btn" data-name="精選季節禮盒" data-price="1180">加入購物車</button>
+                        <button class="buy-btn" type="button">加入購物車</button>
                     </div>
                 </div>
 
             </div>
-        </div>
-    </section>
-
-    <!-- 品牌故事 -->
-    <section class="story" id="story">
-        <h2 class="section-title">OUR STORY</h2>
-        <p class="section-subtitle">品牌故事</p>
-
-        <div class="story-content">
-            <h3>讓每一份心意，都有新鮮的溫度。</h3>
-            <p>
-                我們相信，一份好的水果禮盒，不只是水果的組合，
-                更是一份傳遞心意的禮物。
-                <br>
-                從水果挑選到禮盒搭配，
-                我們重視每一個細節，
-                希望讓每位消費者都能輕鬆挑選，
-                將新鮮與美好分享給重要的人。
-            </p>
         </div>
     </section>
 
@@ -782,19 +725,19 @@ footer {
             <div class="feature">
                 <div class="feature-icon">❄</div>
                 <h3>適當冷藏</h3>
-                <p>依不同水果的保存特性，<br>選擇適合的保存方式。</p>
+                <p>依不同水果的保存特性<br>選擇適合的保存方式</p>
             </div>
 
             <div class="feature">
                 <div class="feature-icon">✿</div>
                 <h3>保持乾燥</h3>
-                <p>水果清洗後應擦乾，<br>避免水分影響保存品質。</p>
+                <p>水果清洗後應擦乾<br>避免水分影響保存品質</p>
             </div>
 
             <div class="feature">
                 <div class="feature-icon">◷</div>
                 <h3>新鮮食用</h3>
-                <p>建議盡早食用，<br>享受水果最佳風味。</p>
+                <p>建議盡早食用<br>享受水果最佳風味</p>
             </div>
         </div>
     </section>
@@ -805,15 +748,16 @@ footer {
         <p class="section-subtitle">聯絡我們</p>
 
         <div class="contact-box">
-            <p>感謝你來到我們的水果禮盒網站。</p>
-            <p>如有商品或訂購相關問題，歡迎與我們聯繫。</p>
-            <p>Email：fruitgift@example.com</p>
+            <p>感謝你來到果豐水果禮盒網站</p>
+            <p>如有商品或訂購相關問題，歡迎與我們聯繫</p>
+            <p>Email：41332109@gcloud.csu.edu.tw</p>
             <p>服務時間：週一至週五 09:00－18:00</p>
         </div>
     </section>
 
+    <!-- 頁尾 -->
     <footer>
-        <p>FRUIT GIFT｜果漾鮮果</p>
+        <p>FRUIT GIFT｜果豐水果</p>
         <p>Freshness in Every Gift</p>
         <p>© 2026 Fruit Gift. All Rights Reserved.</p>
     </footer>
@@ -859,88 +803,6 @@ categoryToggle.addEventListener("click", function() {
     arrow.classList.toggle("rotate");
 });
 
-// 購物車
-let cart = [];
-
-const cartBtn = document.getElementById("cartBtn");
-const cartPanel = document.getElementById("cartPanel");
-const cartClose = document.getElementById("cartClose");
-const cartItems = document.getElementById("cartItems");
-const cartCount = document.getElementById("cartCount");
-const cartTotal = document.getElementById("cartTotal");
-
-cartBtn.addEventListener("click", function() {
-    cartPanel.classList.add("open");
-});
-
-cartClose.addEventListener("click", function() {
-    cartPanel.classList.remove("open");
-});
-
-// 加入商品
-document.querySelectorAll(".buy-btn").forEach(function(button) {
-    button.addEventListener("click", function() {
-        const name = button.dataset.name;
-        const price = Number(button.dataset.price);
-
-        const existing = cart.find(item => item.name === name);
-
-        if (existing) {
-            existing.quantity++;
-        } else {
-            cart.push({
-                name: name,
-                price: price,
-                quantity: 1
-            });
-        }
-
-        updateCart();
-        cartPanel.classList.add("open");
-    });
-});
-
-// 更新購物車畫面
-function updateCart() {
-    let count = 0;
-    let total = 0;
-
-    cartItems.innerHTML = "";
-
-    if (cart.length === 0) {
-        cartItems.textContent = "目前購物車是空的。";
-    }
-
-    cart.forEach(function(item, index) {
-        count += item.quantity;
-        total += item.price * item.quantity;
-
-        const div = document.createElement("div");
-        div.className = "cart-item";
-
-        const name = document.createElement("strong");
-        name.textContent = item.name;
-
-        const detail = document.createElement("p");
-        detail.textContent = "$" + item.price + " × " + item.quantity;
-
-        const remove = document.createElement("button");
-        remove.textContent = "移除";
-        remove.addEventListener("click", function() {
-            cart.splice(index, 1);
-            updateCart();
-        });
-
-        div.appendChild(name);
-        div.appendChild(detail);
-        div.appendChild(remove);
-        cartItems.appendChild(div);
-    });
-
-    cartCount.textContent = count;
-    cartTotal.textContent = "總金額：$" + total.toLocaleString("en-US");
-}
-
 // 螢幕大小改變時，重設選單狀態
 window.addEventListener("resize", function() {
     if (!isMobile()) {
@@ -951,4 +813,3 @@ window.addEventListener("resize", function() {
 
 </body>
 </html>
-```
