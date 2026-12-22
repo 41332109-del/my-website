@@ -180,22 +180,25 @@ section {
     justify-content: center;
     text-align: center;
     color: white;
+
     background-image:
-        linear-gradient(
-            rgba(15, 30, 20, 0.45),
-            rgba(15, 30, 20, 0.55)
-        ),
-        url("./images/07c13eca-c2f4-4bbf-9a2a-6ed1e0d56d169.png");
+    linear-gradient(
+        rgba(15, 30, 20, 0.58),
+        rgba(15, 30, 20, 0.66)
+    ),
+   url("./07c13eca-c2f4-4bbf-9a2a-6ed1e0d56d169.png");
     background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+background-position: center;
+background-repeat: no-repeat;
 }
 
+/* 首頁文字區 */
 .hero-content {
     max-width: 750px;
     padding: 35px 25px;
 }
 
+/* 英文小標題 */
 .hero-small {
     color: #E8D9B8;
     letter-spacing: 4px;
@@ -203,6 +206,7 @@ section {
     margin-bottom: 25px;
 }
 
+/* 中文大標題 */
 .hero h1 {
     font-family: "Microsoft JhengHei", sans-serif;
     font-size: clamp(36px, 6vw, 62px);
@@ -210,17 +214,19 @@ section {
     margin-bottom: 25px;
     color: #FFFDF4;
     font-weight: 700;
-    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
 }
 
+/* 介紹文字 */
 .hero p {
     font-size: 16px;
     letter-spacing: 2px;
     line-height: 2;
     color: #FFFFFF;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 
+/* 首頁按鈕 */
 .hero-btn {
     display: inline-block;
     margin-top: 35px;
@@ -324,7 +330,6 @@ section {
     margin: 0 auto;
     background-color: var(--cream);
 }
-
 .product-info {
     padding: 22px;
 }
@@ -505,8 +510,8 @@ footer {
 
     <div class="submenu" id="submenu">
         <a href="#new">新品</a>
-        <a href="#popular">人氣商品</a>
-        <a href="#gift">水果禮盒</a>
+        <a href="#gift">人氣商品</a>
+        <a href="#popular">水果禮盒</a>
     </div>
 
     <hr class="sidebar-line">
@@ -519,7 +524,7 @@ footer {
 <!-- 選單開關 -->
 <button class="menu-btn" id="menuBtn" aria-label="開啟選單">☰</button>
 
-<!-- 購物車裝飾按鈕 -->
+<!-- 購物車裝飾：可以按，但不會開啟任何內容 -->
 <button class="cart-info" id="cartBtn" type="button">
     ♡ 購物車
 </button>
@@ -582,7 +587,7 @@ footer {
             <div class="product-grid">
 
                 <div class="product-card">
-                    <img src="./images/6bf16cfd-e2bc-4e33-a5be-6e4789eea993.png" alt="葡萄禮盒">
+                    <img src="./6bf16cfd-e2bc-4e33-a5be-6e4789eea993.png" alt="頂級葡萄禮盒">
                     <div class="product-info">
                         <h3>葡萄禮盒</h3>
                         <p>果粒飽滿，口感細緻，適合節慶贈禮。</p>
@@ -592,7 +597,8 @@ footer {
                 </div>
 
                 <div class="product-card">
-                    <img src="./images/3c8f15a1-bc30-4cd5-ba46-2ba152b5e8cc.png" alt="哈密瓜禮盒">
+                   <img src="./3c8f15a1-bc30-4cd5-ba46-2ba152b5e8cc.png" alt="哈密瓜禮盒"
+     style="display:block; margin:0 auto; object-fit:contain;">
                     <div class="product-info">
                         <h3>哈密瓜禮盒</h3>
                         <p>飽滿多汁的哈密瓜，交織香甜果韻，品嚐每一口自然的細緻甜美。</p>
@@ -602,7 +608,7 @@ footer {
                 </div>
 
                 <div class="product-card">
-                    <img src="./images/IMG_0367.JPG" alt="甜柿禮盒">
+                    <img src="./IMG_0367.JPG" alt="甜柿禮盒">
                     <div class="product-info">
                         <h3>甜柿禮盒</h3>
                         <p>香甜細緻的甜柿，果肉飽滿多汁，帶來溫潤爽口的自然甜味。</p>
@@ -616,81 +622,81 @@ footer {
 
         <!-- 人氣商品 -->
         <div class="product-group" id="popular">
-            <h3 class="product-heading">BEST SELLERS｜人氣商品</h3>
+    <h3 class="product-heading">BEST SELLERS｜人氣商品</h3>
 
-            <div class="product-grid">
+    <div class="product-grid">
 
-                <div class="product-card">
-                    <img src="./images/IMG_0361.JPG" alt="新鮮草莓禮盒">
-                    <div class="product-info">
-                        <h3>新鮮草莓禮盒</h3>
-                        <p>嚴選新鮮飽滿的草莓，色澤鮮紅誘人，酸甜多汁，每一口都能品嚐到自然果香。</p>
-                        <div class="price">$1080</div>
-                        <button class="buy-btn" type="button">加入購物車</button>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <img src="./images/IMG_0373.JPG" alt="香甜釋迦禮盒">
-                    <div class="product-info">
-                        <h3>香甜釋迦禮盒</h3>
-                        <p>精選香甜飽滿的釋迦，果肉細緻綿密，散發自然甜香，帶來濃郁又迷人的水果風味。</p>
-                        <div class="price">$920</div>
-                        <button class="buy-btn" type="button">加入購物車</button>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <img src="./images/IMG_0377.JPG" alt="清新椰子禮盒">
-                    <div class="product-info">
-                        <h3>清新椰子禮盒</h3>
-                        <p>精選新鮮椰子，呈現自然清爽的熱帶風味，讓每一份禮盒都充滿清新與自然氣息。</p>
-                        <div class="price">$1180</div>
-                        <button class="buy-btn" type="button">加入購物車</button>
-                    </div>
-                </div>
-
+        <div class="product-card">
+            <img src="./images/IMG_0361.JPG" alt="新鮮草莓禮盒">
+            <div class="product-info">
+                <h3>新鮮草莓禮盒</h3>
+                <p>嚴選新鮮飽滿的草莓，色澤鮮紅誘人，酸甜多汁，每一口都能品嚐到自然果香。</p>
+                <div class="price">$1080</div>
+                <button class="buy-btn" type="button">加入購物車</button>
             </div>
         </div>
+
+        <div class="product-card">
+            <img src="./IMG_0373.JPG" alt="香甜釋迦禮盒">
+            <div class="product-info">
+                <h3>香甜釋迦禮盒</h3>
+                <p>精選香甜飽滿的釋迦，果肉細緻綿密，散發自然甜香，帶來濃郁又迷人的水果風味。</p>
+                <div class="price">$920</div>
+                <button class="buy-btn" type="button">加入購物車</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="./IMG_0377.JPG" alt="清新椰子禮盒">
+            <div class="product-info">
+                <h3>清新椰子禮盒</h3>
+                <p>精選新鮮椰子，呈現自然清爽的熱帶風味，讓每一份禮盒都充滿清新與自然氣息。</p>
+                <div class="price">$1180</div>
+                <button class="buy-btn" type="button">加入購物車</button>
+            </div>
+        </div>
+
+    </div>
+</div>
 
         <!-- 水果禮盒 -->
-        <div class="product-group" id="gift">
-            <h3 class="product-heading">FRUIT GIFT BOX｜水果禮盒</h3>
+       <div class="product-group" id="gift">
+    <h3 class="product-heading">FRUIT GIFT BOX｜水果禮盒</h3>
 
-            <div class="product-grid">
+    <div class="product-grid">
 
-                <div class="product-card">
-                    <img src="./images/IMG_9803.JPG" alt="梨香葡萄鮮果禮盒">
-                    <div class="product-info">
-                        <h3>梨香葡萄鮮果禮盒</h3>
-                        <p>嚴選香甜多汁的梨子，搭配新鮮葡萄，兩種水果完美組合，呈現豐富自然的果香。</p>
-                        <div class="price">$980</div>
-                        <button class="buy-btn" type="button">加入購物車</button>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <img src="./images/IMG_9815.JPG" alt="蘋果葡萄雙享禮盒">
-                    <div class="product-info">
-                        <h3>蘋果葡萄雙享禮盒</h3>
-                        <p>以色澤鮮紅的蘋果搭配飽滿葡萄，結合不同水果的香甜滋味，送禮大方又有心意。</p>
-                        <div class="price">$920</div>
-                        <button class="buy-btn" type="button">加入購物車</button>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <img src="./images/IMG_9808.JPG" alt="葡萄鮮果飲品禮盒">
-                    <div class="product-info">
-                        <h3>葡萄鮮果飲品禮盒</h3>
-                        <p>以 98% 葡萄汁搭配新鮮葡萄，結合果汁與鮮果的美好滋味，帶來不同於傳統水果禮盒的選擇。</p>
-                        <div class="price">$1180</div>
-                        <button class="buy-btn" type="button">加入購物車</button>
-                    </div>
-                </div>
-
+        <div class="product-card">
+            <img src="./IMG_9803.JPG" alt="梨香葡萄鮮果禮盒">
+            <div class="product-info">
+                <h3>梨香葡萄鮮果禮盒</h3>
+                <p>嚴選香甜多汁的梨子，搭配新鮮葡萄，兩種水果完美組合，呈現豐富自然的果香。</p>
+                <div class="price">$980</div>
+                <button class="buy-btn" type="button">加入購物車</button>
             </div>
         </div>
+
+        <div class="product-card">
+            <img src="./IMG_9815.JPG" alt="蘋果葡萄雙享禮盒">
+            <div class="product-info">
+                <h3>蘋果葡萄雙享禮盒</h3>
+                <p>以色澤鮮紅的蘋果搭配飽滿葡萄，結合不同水果的香甜滋味，送禮大方又有心意。</p>
+                <div class="price">$920</div>
+                <button class="buy-btn" type="button">加入購物車</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="./IMG_9808.JPG" alt="葡萄鮮果飲品禮盒">
+            <div class="product-info">
+                <h3>葡萄鮮果飲品禮盒</h3>
+                <p>以 98% 葡萄汁搭配新鮮葡萄，結合果汁與鮮果的美好滋味，帶來不同於傳統水果禮盒的選擇。</p>
+                <div class="price">$1180</div>
+                <button class="buy-btn" type="button">加入購物車</button>
+            </div>
+        </div>
+
+    </div>
+</div>
     </section>
 
     <!-- 水果保鮮指南 -->
